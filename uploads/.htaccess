@@ -1,0 +1,5 @@
+# Aquí solo se guardan imágenes PNG: nunca se debe ejecutar código ni listar la carpeta.
+Options -Indexes
+<FilesMatch "\.(php|phtml|phar|php[0-9])$">
+    Require all denied
+</FilesMatch>

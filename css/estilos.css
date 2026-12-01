@@ -1,0 +1,235 @@
+/* SolveIt — estilos
+   Índice: 1. Fuentes y variables  2. Base  3. Botones  4. Formularios y avisos  5. Marca
+           6. Login y registro  7. Barra superior  8. Pizarrón  9. Paneles  10. Solución
+           11. Historial  12. Celular  13. Movimiento reducido */
+
+/* ---------- 1. Fuentes locales y variables ---------- */
+@font-face {
+  font-family: "Newsreader"; src: url("../fonts/newsreader-variable.woff2") format("woff2");
+  font-weight: 200 800; font-display: swap;
+}
+@font-face {
+  font-family: "Inter"; src: url("../fonts/inter-variable.woff2") format("woff2");
+  font-weight: 300 700; font-display: swap;
+}
+
+:root {
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Inter", system-ui, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --acento: #3b5bdb; --acento-osc: #2f49b8; --acento-suave: #eef1ff; --acento-borde: #d5dcfb;
+  --anillo: rgba(59, 91, 219, .28);
+  --fondo: #f6f7fa; --tinta: #14161f; --tinta-2: #3b3f4e; --apagado: #656a7b;
+  --borde: #e6e8ee; --borde-fuerte: #d3d6df;
+
+  --verde: #157a3d; --verde-fondo: #eefaf2; --verde-borde: #bfe6cc;
+  --rojo: #b42318;  --rojo-fondo: #fef3f2;  --rojo-borde: #fbcfca;
+  --ambar: #8a5a00; --ambar-fondo: #fffaeb; --ambar-borde: #f6dc9b;
+
+  --radio: 12px; --radio-g: 22px;
+  --sombra: 0 0 0 1px rgba(20, 22, 40, .06), 0 14px 34px -16px rgba(20, 22, 40, .18);
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; color: var(--tinta); font: 16px/1.55 var(--sans);
+  background: var(--fondo) radial-gradient(1200px 520px at 50% -180px, rgba(108, 92, 255, .12), transparent 70%) no-repeat;
+}
+h1, h2 { font-family: var(--serif); font-weight: 460; letter-spacing: -.025em; line-height: 1.15; }
+a { color: var(--acento); text-underline-offset: 3px; }
+code { font-family: var(--mono); font-size: .86em; background: #eef0f6; padding: 2px 6px; border-radius: 6px; }
+.icono { flex: none; width: 17px; height: 17px; }
+.contenido { max-width: 960px; margin: 0 auto; padding: 8px 20px 72px; }
+.contenido > h2 { font-size: 2.1rem; margin: 36px 0 18px; }
+
+/* ---------- 3. Botones ---------- */
+button, .boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 20px; border: 1px solid transparent; border-radius: var(--radio);
+  background: linear-gradient(#4d6be6, var(--acento)); color: #fff;
+  font: 600 .95rem/1.2 var(--sans); text-decoration: none; cursor: pointer;
+  box-shadow: 0 8px 18px -8px rgba(59, 91, 219, .65);
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+button:hover:not(:disabled), .boton:hover { background: var(--acento-osc); transform: translateY(-1px); }
+button:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+:is(button, a, input, textarea, summary):focus-visible { outline: 3px solid var(--anillo); outline-offset: 2px; }
+
+/* Botón secundario y botón de borrar */
+.herr { background: #fff; color: var(--tinta); border-color: var(--borde-fuerte); box-shadow: 0 1px 2px rgba(20, 22, 40, .05); }
+button.herr:hover:not(:disabled), .boton.herr:hover { background: #f2f4f9; }
+button.herr.peligro { color: var(--rojo); }
+button.herr.peligro:hover { background: var(--rojo-fondo); border-color: var(--rojo-borde); }
+
+/* Botón mientras espera a la IA (la clase la pone solver.js) */
+button.cargando { opacity: 1; cursor: progress; }
+button.cargando::before {
+  content: ""; width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent; animation: girar .7s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.fila-botones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fila-botones.pie { margin-top: 22px; }
+
+/* ---------- 4. Formularios y avisos ---------- */
+label { display: block; margin: 0 0 6px; font-size: .9rem; font-weight: 600; color: var(--tinta-2); }
+input, textarea {
+  display: block; width: 100%; min-height: 48px; margin: 0 0 16px; padding: 11px 14px;
+  font: 1rem var(--sans); color: var(--tinta); background: #fbfbfd;
+  border: 1px solid var(--borde-fuerte); border-radius: var(--radio);
+}
+textarea { resize: vertical; }
+input:focus, textarea:focus { outline: 0; background: #fff; border-color: var(--acento); box-shadow: 0 0 0 4px var(--anillo); }
+
+.error, .exito, .dudas { margin: 14px 0; padding: 12px 16px; border: 1px solid; border-radius: var(--radio); font-size: .93rem; }
+.error { background: var(--rojo-fondo); color: var(--rojo); border-color: var(--rojo-borde); }
+.exito { background: var(--verde-fondo); color: var(--verde); border-color: var(--verde-borde); }
+.dudas { background: var(--ambar-fondo); color: var(--ambar); border-color: var(--ambar-borde); }
+.dudas ul { margin: 4px 0 0; padding-left: 20px; }
+.ayuda { font-size: .88rem; color: var(--apagado); }
+.ayuda:empty { display: none; }
+
+/* ---------- 5. Marca ---------- */
+.marca { display: inline-flex; align-items: center; gap: 10px; font: 500 1.5rem var(--serif); color: var(--tinta); text-decoration: none; }
+.marca::before {
+  content: "√"; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
+  background: linear-gradient(145deg, #5a77ee, var(--acento-osc)); color: #fff; font: 600 1.1rem var(--sans);
+}
+
+/* ---------- 6. Login y registro ---------- */
+body.acceso {
+  display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 40px 16px;
+  background: #221e27 radial-gradient(90% 60% at 50% 110%, #6f57e8, transparent 70%) no-repeat;
+}
+.tarjeta {
+  width: 100%; max-width: 430px; padding: 34px; background: #fff; border-radius: 24px; text-align: center;
+  box-shadow: 0 30px 80px -24px rgba(0, 0, 0, .65);
+}
+.tarjeta h1 { margin: 18px 0 0; font-size: 2.1rem; }
+.tarjeta form { text-align: left; }
+.tarjeta .subtitulo { margin: 8px 0 24px; color: var(--apagado); }
+.tarjeta button[type=submit] { width: 100%; min-height: 50px; margin-top: 6px; }
+.tarjeta .cambio { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--borde); color: var(--apagado); }
+/* Botón "Ver" dentro del campo de contraseña */
+.campo-clave { position: relative; }
+.campo-clave input { padding-right: 84px; }
+.campo-clave .ver-clave {
+  position: absolute; top: 4px; right: 4px; min-height: 40px; padding: 4px 12px;
+  background: none; box-shadow: none; color: var(--acento); font-size: .85rem;
+}
+.campo-clave .ver-clave:hover:not(:disabled) { background: var(--acento-suave); transform: none; }
+
+/* ---------- 7. Barra superior ---------- */
+.barra { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, .85); backdrop-filter: blur(14px); border-bottom: 1px solid var(--borde); }
+.barra-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; max-width: 960px; margin: 0 auto; padding: 11px 20px; }
+.barra nav { display: flex; gap: 2px; padding: 4px; border-radius: var(--radio); background: #eef0f4; }
+.barra nav a { padding: 6px 14px; border-radius: 9px; color: var(--tinta-2); font-size: .93rem; font-weight: 500; text-decoration: none; }
+.barra nav a:hover { color: var(--acento-osc); }
+.barra nav a.activo { background: #fff; color: var(--acento-osc); box-shadow: 0 1px 2px rgba(20, 22, 40, .1); }
+.usuario { display: flex; align-items: center; gap: 10px; margin-left: auto; font-size: .92rem; }
+.usuario .nombre { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.avatar { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--acento-suave); color: var(--acento-osc); font-size: .8rem; font-weight: 700; text-transform: uppercase; }
+
+/* ---------- 8. Pizarrón ---------- */
+.tablero { overflow: hidden; border-radius: var(--radio-g); background: #fff; box-shadow: var(--sombra); }
+.herramientas, .acciones { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; background: #f8f9fb; }
+.herramientas { border-bottom: 1px solid var(--borde); }
+.acciones { border-top: 1px solid var(--borde); }
+.herramientas button { min-height: 40px; padding: 8px 14px; font-size: .88rem; }
+.herramientas button.activo { border-color: var(--acento); background: var(--acento-suave); color: var(--acento-osc); }
+/* Líneas guía: van en el contenedor, por encima del canvas. NO salen en el PNG que se envía a la IA. */
+.marco-pizarron { position: relative; background: #fff; }
+.marco-pizarron::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(transparent calc(100% - 1px), rgba(59, 91, 219, .17) calc(100% - 1px)) 0 0 / 100% 20%;
+}
+#lienzo { display: block; width: 100%; height: auto; cursor: crosshair; user-select: none;
+  touch-action: none; /* permite dibujar con el dedo sin que la página se desplace */ }
+
+/* ---------- 9. Paneles ---------- */
+.panel { margin-top: 22px; padding: 26px 28px; background: #fff; border-radius: var(--radio-g); box-shadow: var(--sombra); animation: aparecer .45s ease both; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } }
+.panel { scroll-margin-top: 84px; } /* al desplazarse hasta el panel, la barra fija no lo tapa */
+.panel h2 { margin: 0 0 16px; font-size: 1.55rem; }
+.panel.vacio { padding: 44px 26px; text-align: center; color: var(--apagado); }
+#campoExpresion { font: 1.2rem var(--mono); }
+/* Fórmula sobre papel punteado */
+.vista-katex {
+  display: flex; align-items: center; justify-content: center; min-height: 96px; padding: 12px; overflow-x: auto;
+  border: 1px solid var(--borde); border-radius: 14px; font-size: 1.5rem;
+  background: #fbfbfd radial-gradient(circle, rgba(20, 22, 40, .08) 1px, transparent 1.5px) 0 0 / 18px 18px;
+}
+.volver { display: inline-flex; align-items: center; gap: 6px; margin-top: 22px; color: var(--apagado); font-size: .92rem; text-decoration: none; }
+.volver:hover { color: var(--acento); }
+details { margin-top: 14px; }
+summary { cursor: pointer; font-weight: 600; }
+.vista { max-width: 100%; margin-top: 10px; border: 1px solid var(--borde); border-radius: var(--radio); }
+
+/* ---------- 10. Solución ---------- */
+.resultado { padding: 22px 18px; margin-bottom: 22px; text-align: center; border: 1px solid var(--acento-borde); border-radius: 18px; background: linear-gradient(#f7f8ff, var(--acento-suave)); }
+.resultado .etiqueta { font-size: .72rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--acento-osc); }
+.resultado .valor { margin-top: 4px; font: 460 2.2rem/1.25 var(--serif); overflow-wrap: anywhere; }
+/* Pasos numerados: el número sale de un contador de CSS */
+.pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; }
+.pasos li { position: relative; padding: 0 0 22px 46px; counter-increment: paso; }
+.pasos li::before {
+  content: counter(paso); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 50%; background: linear-gradient(145deg, #5a77ee, var(--acento-osc)); color: #fff; font-size: .85rem; font-weight: 700;
+}
+.pasos li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 35px; bottom: 6px; width: 2px; background: var(--acento-borde); }
+.pasos .formula { margin: 8px 0; padding: 4px 14px; overflow-x: auto; border: 1px solid var(--borde); border-radius: var(--radio); background: #fff; }
+.pasos .explicacion { margin: 6px 0 0; color: var(--tinta-2); font-size: .95rem; }
+.resumen-final { margin: 4px 0 16px; padding-left: 16px; border-left: 3px solid var(--acento); font: 1.15rem/1.45 var(--serif); color: var(--tinta-2); }
+.resumen-final:empty { display: none; }
+
+/* ---------- 11. Historial ---------- */
+.estadisticas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.estadisticas > div { padding: 16px 20px; background: #fff; border-radius: 18px; box-shadow: var(--sombra); }
+.estadisticas b { display: block; font: 480 2.2rem/1.1 var(--serif); }
+.estadisticas span { font-size: .85rem; color: var(--apagado); }
+.panel.tabla-scroll { padding: 8px 12px; overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th, .tabla td { padding: 12px 10px; text-align: left; font-size: .92rem; border-bottom: 1px solid var(--borde); }
+.tabla th { font-size: .8rem; color: var(--apagado); }
+.tabla tbody tr:last-child td { border-bottom: 0; }
+.tabla tbody tr:hover { background: #f8f9fc; }
+.tabla .expr { font-size: 1.05rem; white-space: nowrap; }
+.tabla .nota { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--apagado); }
+.tabla .fila-botones { flex-wrap: nowrap; }
+.tabla .fila-botones button, .tabla .fila-botones .boton { min-height: 36px; padding: 6px 13px; font-size: .86rem; }
+
+/* ---------- 12. Celular ---------- */
+@media (max-width: 640px) {
+  .contenido { padding: 4px 16px 56px; }
+  .contenido > h2 { margin: 26px 0 14px; font-size: 1.6rem; }
+  .barra nav { order: 3; width: 100%; }
+  .barra nav a { flex: 1; text-align: center; }
+  .usuario .nombre { display: none; }
+  .herramientas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px; }
+  .herramientas button { flex-direction: column; gap: 4px; padding: 8px 2px; font-size: .75rem; }
+  .acciones button { width: 100%; }
+  .panel { padding: 20px 18px; border-radius: 18px; }
+  .tarjeta { padding: 28px 20px; }
+  .resultado .valor { font-size: 1.7rem; }
+  .vista-katex { font-size: 1.2rem; }
+  .estadisticas { gap: 8px; }
+  .estadisticas > div { padding: 12px; }
+  .estadisticas span { font-size: .75rem; }
+
+  /* La tabla se convierte en tarjetas: cada fila en bloque */
+  .tabla thead { display: none; }
+  .tabla tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+  .tabla tbody tr:last-child { border-bottom: 0; }
+  .tabla td { display: block; padding: 3px 6px; border: 0; }
+  .tabla .nota { max-width: none; }
+  .tabla .expr { white-space: normal; }
+}
+
+/* ---------- 13. Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
